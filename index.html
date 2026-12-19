@@ -343,6 +343,10 @@ nav.hide{transform:translateY(-110%)}
 .ug-row.new{background:#f1edff}
 .ug-row.enter{opacity:0;transform:translateY(-60%)}
 .ug-row.gone{opacity:0;transform:translateX(110%)}
+.wa{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:40;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--ink);color:var(--bg);font:500 14px Inter;text-decoration:none;transition:transform .25s,background .4s,color .4s}
+.wa:hover{transform:translateY(-3px)}
+dialog[open]~.wa{display:none}
+@media(max-width:600px){.wa span{display:none!important}.wa{padding:14px}}
 @media(prefers-reduced-motion:reduce){.marq div{animation:none}.manifesto .w{opacity:1;transition:none}.frame img{height:100%;transform:none!important}.rv.pre{opacity:1;filter:none;transform:none}.card{transform:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -472,13 +476,14 @@ nav.hide{transform:translateY(-110%)}
     <div class="wrap cbox glass">
       <h2 data-node><span lang="pt">Vamos construir <em>o seu?</em></span><span lang="en">Let's build <em>yours.</em></span></h2>
       <div class="cols">
-        <div><h3><span lang="pt">Falar</span><span lang="en">Talk</span></h3><a href="mailto:joao.otaviosilveiramattos@gmail.com">joao.otaviosilveiramattos@gmail.com</a></div>
+        <div><h3><span lang="pt">Falar</span><span lang="en">Talk</span></h3><a href="https://wa.me/5549999703583" target="_blank" rel="noopener">WhatsApp (49) 99970-3583</a><a href="mailto:joao.otaviosilveiramattos@gmail.com">joao.otaviosilveiramattos@gmail.com</a></div>
         <div><h3><span lang="pt">Seguir</span><span lang="en">Follow</span></h3><a href="https://www.linkedin.com/in/jo%C3%A3o-ot%C3%A1vio-silveira-de-mattos-10b385275/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/JoaoSilverMattos" target="_blank" rel="noopener">GitHub</a></div>
         <div><h3>Base</h3><span>Blumenau, SC</span><span lang="pt">Projetos para o Brasil e o exterior</span><span lang="en">Projects worldwide</span></div>
       </div>
     </div>
   </section>
 </main>
+<a class="wa" href="https://wa.me/5549999703583?text=Oi%2C%20Jo%C3%A3o!%20Vim%20pelo%20seu%20portf%C3%B3lio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span lang="pt">WhatsApp</span><span lang="en">WhatsApp</span></a>
 
 <footer class="pad"><span>© 2026 João de Mattos</span><span lang="pt">Feito à mão, com código e IA.</span><span lang="en">Handmade with code and AI.</span></footer>
 
@@ -637,7 +642,7 @@ const build = (animate = true) => {
        <div class="m-cta"><h5>${s[7]}</h5><span class="m-btn">WhatsApp</span></div>${foot}`;
   const mock = $('#g-mock');
   mock.innerHTML = `<div class="mbar"><s></s><s></s><s></s><em>${slug($('#g-name').value)}${l=='pt'?'.com.br':'.com'}</em></div><div class="m" style="--c:${g.c}">${body}</div>`;
-  $('#g-want').href = `mailto:joao.otaviosilveiramattos@gmail.com?subject=${encodeURIComponent((l=='pt'?'Quero um site: ':'I want a website: ') + ($('#g-name').value.trim() || ''))}`;
+  $('#g-want').href = 'https://wa.me/5549999703583?text=' + encodeURIComponent((l=='pt'?'Oi, João! Vi a prévia no seu portfólio e quero um site para: ':'Hi João! I saw the preview on your portfolio and I want a website for: ') + ($('#g-name').value.trim() || '')); $('#g-want').target = '_blank';
   const hEl = $('#m-h');
   const st = $('#g-steps');
   const names = l == 'pt' ? ['Entendendo o seu negócio','Escrevendo os textos','Escolhendo cores e fontes','Montando o layout'] : ['Understanding your business','Writing the copy','Choosing colors and fonts','Building the layout'];
